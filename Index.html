@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>Naturescapes of Tampa Bay Inc | Landscape & Hardscape Experts</title>
+  <!-- Placeholder: Add meta description for SEO -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --anchor: #1e2f1a;
+      --accent: #b8860b;
+      --accent-hover: #9a6f08;
+      --light: #f7f3ed;
+      --olive: #3a5a30;
+      --white: #ffffff;
+      --text-dark: #1c1c1c;
+      --text-muted: #5c554b;
+      --border: #d9cfc0;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+      --font-heading: 'Arial Black', 'Impact', 'Franklin Gothic Heavy', sans-serif;
+      --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --max-width: 1200px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--light);
+      color: var(--text-dark);
+      line-height: 1.6;
+      font-size: 16px;
+      padding-bottom: 75px;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .heavy {
+      font-family: var(--font-heading);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.3px;
+      line-height: 1.15;
+    }
+
+    .accent-text {
+      color: var(--accent);
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 65px 0;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: var(--white);
+      font-weight: 700;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 15px 30px;
+      border-radius: 3px;
+      font-size: 1rem;
+      letter-spacing: 0.7px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      box-shadow: 0 2px 8px rgba(184, 134, 11, 0.3);
+      text-align: center;
+    }
+    .btn:hover,
+    .btn:focus-visible {
+      background-color: var(--accent-hover);
+      outline: 2px solid var(--white);
+      outline-offset: 2px;
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--white);
+      color: var(--white);
+      box-shadow: none;
+    }
+    .btn-outline:hover {
+      background: var(--white);
+      color: var(--anchor);
+    }
+
+    /* Header */
+    .site-header {
+      background: var(--anchor);
+      color: var(--white);
+      padding: 14px 0;
+      border-bottom: 4px solid var(--accent);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .logo {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      line-height: 1;
+    }
+    .logo span {
+      color: var(--accent);
+    }
+    .phone-header {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 1.35rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .phone-header:hover {
+      text-decoration: underline;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(rgba(30, 47, 26, 0.68), rgba(30, 47, 26, 0.72)),
+        url('https://images.unsplash.com/photo-1558904541-eba1c4bcf260?w=1200&q=80');
+      background-size: cover;
+      background-position: center 45%;
+      color: var(--white);
+      padding: 95px 0 85px;
+      text-align: center;
+      border-bottom: 5px solid var(--accent);
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 7vw, 3.8rem);
+      margin-bottom: 14px;
+      text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+    }
+    .hero .tagline {
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin-bottom: 32px;
+      max-width: 650px;
+      margin-left: auto;
+      margin-right: auto;
+      color: #efe8d8;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+      margin-top: 35px;
+    }
+    .service-card {
+      background: var(--white);
+      padding: 28px 20px 22px;
+      border-radius: 6px;
+      box-shadow: var(--shadow);
+      border-top: 5px solid var(--accent);
+      text-align: center;
+      transition: transform 0.2s;
+    }
+    .service-card:hover {
+      transform: translateY(-5px);
+    }
+    .service-icon {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+    }
+    .service-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 7px;
+      color: var(--anchor);
+    }
+    .service-card p {
+      color: #4a4a4a;
+      font-size: 0.95rem;
+    }
+
+    /* Why Us */
+    .why-us {
+      background: #eae3d8;
+    }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 30px;
+    }
+    .why-item {
+      background: var(--white);
+      padding: 24px 20px;
+      border-radius: 6px;
+      border-left: 5px solid var(--accent);
+      box-shadow: var(--shadow);
+    }
+    .why-item h3 {
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    /* Reviews */
+    .reviews-wrapper {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 28px 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+      max-width: 820px;
+      margin: 30px auto 0;
+    }
+    .review-card {
+      border-bottom: 1px solid #e0d8cc;
+      padding: 18px 0;
+    }
+    .review-card:last-child {
+      border-bottom: none;
+    }
+    .stars {
+      color: #f59e0b;
+      font-size: 1.15rem;
+      letter-spacing: 2px;
+    }
+    .reviewer {
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .review-meta {
+      color: #7a6f60;
+      font-size: 0.85rem;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .gallery-item {
+      aspect-ratio: 4 / 3;
+      background-size: cover;
+      background-position: center;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.2s;
+      border: 3px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .gallery-item:hover {
+      transform: scale(1.02);
+      border-color: var(--accent);
+    }
+    .gallery-item .label {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background: rgba(30, 47, 26, 0.85);
+      color: white;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      border-radius: 3px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.92);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+    .lightbox img {
+      max-width: 92%;
+      max-height: 82%;
+      border: 4px solid var(--white);
+      border-radius: 4px;
+    }
+    .close-lightbox {
+      position: absolute;
+      top: 22px;
+      right: 32px;
+      font-size: 3rem;
+      color: var(--white);
+      cursor: pointer;
+      font-weight: bold;
+      line-height: 1;
+    }
+
+    /* Service Area */
+    .map-placeholder {
+      background: #ddd4c4;
+      height: 260px;
+      margin: 25px auto 0;
+      max-width: 750px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      border: 2px dashed #8b7d68;
+      color: #5c4e38;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    /* Contact Form */
+    .contact-form {
+      background: var(--white);
+      padding: 30px 24px;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      max-width: 640px;
+      margin: 28px auto 0;
+    }
+    .form-group {
+      margin-bottom: 17px;
+      text-align: left;
+    }
+    label {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 5px;
+      color: var(--anchor);
+    }
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid #d6cec0;
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 1rem;
+      background: #fdfbf7;
+      transition: border 0.2s;
+    }
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.1);
+    }
+
+    /* Sticky Mobile Bar */
+    .mobile-call-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: var(--anchor);
+      padding: 10px 20px;
+      border-top: 3px solid var(--accent);
+      z-index: 1000;
+      text-align: center;
+    }
+    .mobile-call-bar a {
+      background: var(--accent);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 1.15rem;
+      padding: 13px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      display: inline-block;
+      letter-spacing: 0.5px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--anchor);
+      color: #c5bfb0;
+      padding: 40px 0 28px;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+    .site-footer .footer-name {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      color: var(--white);
+    }
+    .social-placeholders span {
+      margin: 0 10px;
+      color: #a0947c;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .mobile-call-bar {
+        display: block;
+      }
+      body {
+        padding-bottom: 90px;
+      }
+      .header-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+      .hero {
+        padding: 65px 0 60px;
+      }
+    }
+    @media (min-width: 769px) {
+      .mobile-call-bar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">Naturescapes <span>of Tampa Bay</span> Inc</div>
+      <a href="tel:+18137814644" class="phone-header">📞 (813) 781-4644</a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <!-- Placeholder: hero background is a stock landscape photo from Unsplash; replace with real project hero image if desired -->
+  <section class="hero">
+    <div class="container">
+      <h1>Florida Outdoor Living,<br>Redefined.</h1>
+      <p class="tagline">Custom architectural landscaping, interlocking paver hardscapes, artificial turf, and drainage systems — designed and built for Tampa Bay homes.</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn">Get a Free Quote</a>
+        <a href="tel:+18137814644" class="btn btn-outline">Call Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section id="services">
+    <div class="container">
+      <h2 class="heavy" style="font-size:2.2rem; text-align:center;">Our <span class="accent-text">Services</span></h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🌿</div>
+          <h3>Custom Architectural Landscaping</h3>
+          <p>Thoughtfully designed landscapes with hand-selected plants, palms, sod, and lighting tailored to your vision.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🧱</div>
+          <h3>Interlocking Paver Hardscapes</h3>
+          <p>Pool decks, patios, walkways, and driveways crafted with precision paver installation and expert attention to detail.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🌱</div>
+          <h3>Artificial Turf Installation</h3>
+          <p>Lush, low-maintenance synthetic grass that stays green year-round — perfect for Florida's climate.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">💧</div>
+          <h3>Specialized Drainage Systems</h3>
+          <p>Custom drainage solutions engineered for Florida properties to protect your landscape and foundation from heavy rains.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US SECTION -->
+  <section class="why-us" id="why-us">
+    <div class="container">
+      <h2 class="heavy" style="font-size:2.2rem; text-align:center;">Why <span class="accent-text">Choose Us</span></h2>
+      <div class="why-grid">
+        <div class="why-item">
+          <h3>👨‍👦 Father & Son Team</h3>
+          <p>Ron and Eddie combine decades of experience with a modern approach — the best of both worlds for your outdoor project.</p>
+        </div>
+        <div class="why-item">
+          <h3>🎨 Design-Driven Craftsmanship</h3>
+          <p>We don't just install — we design. Every project is treated as a custom outdoor living space, not a cookie-cutter job.</p>
+        </div>
+        <div class="why-item">
+          <h3>💬 Easy to Work With</h3>
+          <p>Eddie is praised for being responsive, easy to talk to, and truly listening to what homeowners want.</p>
+        </div>
+        <div class="why-item">
+          <h3>🛡️ Licensed & Insured</h3>
+          <p>Fully licensed and insured for your peace of mind. <em>(Placeholder: insert license numbers if desired)</em></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GOOGLE REVIEWS SECTION -->
+  <section id="reviews">
+    <div class="container">
+      <h2 class="heavy" style="font-size:2.2rem; text-align:center;">What Our <span class="accent-text">Customers Say</span></h2>
+      <!-- Google Reviews Widget style block -->
+      <div class="reviews-wrapper">
+        <div style="display:flex; align-items:center; gap:14px; margin-bottom:22px; flex-wrap:wrap;">
+          <span style="font-size:2.6rem; font-weight:900;">⭐ 5.0</span>
+          <span style="color:#5c4e38;">Based on <strong>dozens of glowing reviews</strong> from homeowners across Tampa Bay</span>
+        </div>
+
+        <!-- Review 1 -->
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="reviewer">Rachel Youngerman <span class="review-meta">· 3 reviews · 7 photos · a year ago</span></p>
+          <p style="margin-top:4px;">"We couldn't be happier with our new landscaping, thanks to Ron and Eddie from Naturescapes! From start to finish, they truly listened to our vision and brought it to life beautifully with thoughtfully selected, beautiful plants. Not only … More"</p>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="reviewer">Christian Makdesi <span class="review-meta">· Local Guide · 34 reviews · 11 months ago</span></p>
+          <p style="margin-top:4px;">"Eddie and crew were awesome from start to finish! We had them install pavers on our pool deck and couldn't be happier with the finished product. Eddie was very responsive to our requests and his crew had excellent attention to detail. Highly recommend!"</p>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="reviewer">Kam Patel <span class="review-meta">· Local Guide · 80 reviews · a year ago</span></p>
+          <p style="margin-top:4px;">"Naturescapes of Tampa Bay Inc. delivers exceptional landscape and hardscape design with a keen eye for detail and professionalism. Their work—from sod installation and palm tree planting to custom landscaping lighting—is executed with precision and creativity. What sets them apart is their competitive pricing, high-quality materials, and seamless project management. They listen to client needs, offer expert recommendations, and transform outdoor spaces into stunning, functional retreats. For anyone in the market for landscaping or hardscaping, Naturescapes of Tampa Bay Inc. comes highly recommended. Their commitment to excellence and customer satisfaction makes them a top-tier choice. Ideal for residential & commercial landscaping, hardscaping, lighting, and full-yard transformations. Five stars...."</p>
+        </div>
+
+        <!-- Review 4 -->
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="reviewer">Mickey Diez <span class="review-meta">· Local Guide · 33 reviews · a year ago</span></p>
+          <p style="margin-top:4px;">"Been with Naturescapes since I bought my home in 2020. Father and son working together gives the best of both worlds, lots of experience with modern approach. Eddy is easy to talk to and very responsive. Last year after a new pool addition, … More"</p>
+        </div>
+
+        <!-- Review 5 -->
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="reviewer">Natalia Ortiz <span class="review-meta">· Local Guide · 16 reviews · 2 years ago</span></p>
+          <p style="margin-top:4px;">"Ron and his team really do take good care of my lawn. I've tried many before and all I did was waste money. Ron within two weeks of putting the right fertilizer for my grass was like day and night. Very impressed and I could not recommend him enough. They are very nice people also. (See the before and after)"</p>
+        </div>
+      </div>
+      <!-- Placeholder: Insert live Google Place ID embed or review widget here for production -->
+    </div>
+  </section>
+
+  <!-- PROJECT GALLERY SECTION -->
+  <section id="gallery" style="background:#fff;">
+    <div class="container">
+      <h2 class="heavy" style="font-size:2.2rem; text-align:center;">Project <span class="accent-text">Gallery</span></h2>
+      <p style="text-align:center; margin-bottom:8px; color:#5c4e38;">Click any image to enlarge — <em>placeholder stock photos; swap with real project photos</em></p>
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- Placeholder: all images are stock landscaping/hardscape photos from Unsplash -->
+        <div class="gallery-item" data-src="https://images.unsplash.com/photo-1558904541-eba1c4bcf260?w=600&q=80" style="background-image:url('https://images.unsplash.com/photo-1558904541-eba1c4bcf260?w=400&q=80');">
+          <span class="label">Landscape Design</span>
+        </div>
+        <div class="gallery-item" data-src="https://images.unsplash.com/photo-1598902108854-10e335adac99?w=600&q=80" style="background-image:url('https://images.unsplash.com/photo-1598902108854-10e335adac99?w=400&q=80');">
+          <span class="label">Paver Patio</span>
+        </div>
+        <div class="gallery-item" data-src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=600&q=80" style="background-image:url('https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=400&q=80');">
+          <span class="label">Artificial Turf</span>
+        </div>
+        <div class="gallery-item" data-src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&q=80" style="background-image:url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=400&q=80');">
+          <span class="label">Pool Deck Pavers</span>
+        </div>
+        <div class="gallery-item" data-src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80" style="background-image:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&q=80');">
+          <span class="label">Full Yard Transform</span>
+        </div>
+        <div class="gallery-item" data-src="https://images.unsplash.com/photo-1598301257982-0cf014dabbcd?w=600&q=80" style="background-image:url('https://images.unsplash.com/photo-1598301257982-0cf014dabbcd?w=400&q=80');">
+          <span class="label">Drainage System</span>
+        </div>
+      </div>
+    </div>
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+      <span class="close-lightbox">&times;</span>
+      <img src="" alt="Project detail enlarged" id="lightboxImg">
+    </div>
+  </section>
+
+  <!-- SERVICE AREA SECTION -->
+  <section id="service-area" style="background:#efe8dc;">
+    <div class="container" style="text-align:center;">
+      <h2 class="heavy" style="font-size:2rem;">Service <span class="accent-text">Area</span></h2>
+      <p style="font-size:1.2rem; max-width:580px; margin:14px auto;">Proudly serving <strong>Tampa and surrounding areas</strong> — including Brandon, Wesley Chapel, Riverview, Carrollwood, South Tampa, and within a 30-mile radius. Call to confirm your location!</p>
+      <!-- Placeholder: Embedded Google Map will go here -->
+      <div class="map-placeholder">
+        🗺️ Google Map Embed Placeholder — insert real map iframe for production
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / QUOTE FORM SECTION -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="heavy" style="font-size:2.2rem; text-align:center;">Request a <span class="accent-text">Free Quote</span></h2>
+      <div class="contact-form">
+        <form id="quoteForm">
+          <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" name="name" required placeholder="Your full name">
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" required placeholder="(813) 555-0100">
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com">
+          </div>
+          <div class="form-group">
+            <label for="service">Service Needed *</label>
+            <select id="service" name="service" required>
+              <option value="">-- Select a service --</option>
+              <option value="Custom Architectural Landscaping">Custom Architectural Landscaping</option>
+              <option value="Interlocking Paver Hardscapes">Interlocking Paver Hardscapes</option>
+              <option value="Artificial Turf Installation">Artificial Turf Installation</option>
+              <option value="Specialized Drainage Systems">Specialized Drainage Systems</option>
+              <option value="Other / Multiple Services">Other / Multiple Services</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Project Details</label>
+            <textarea id="message" name="message" rows="3" placeholder="Tell us about your project, vision, timeline..."></textarea>
+          </div>
+          <button type="submit" class="btn" style="width:100%;">Send My Request</button>
+          <p style="font-size:0.8rem; margin-top:10px; color:#8b7d68; text-align:center;">This is a preview — form shows confirmation but does not send data yet.</p>
+        </form>
+        <div id="formConfirmation" style="display:none; background:#e6efe0; padding:22px; border-radius:8px; margin-top:22px; text-align:center; font-weight:700; color:#2d4a1e;">
+          ✅ Thanks, your message was received (demo mode)! Ron or Eddie will reach out shortly.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STICKY MOBILE CALL BAR -->
+  <div class="mobile-call-bar">
+    <a href="tel:+18137814644">📞 Tap to Call: (813) 781-4644</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-name">Naturescapes of Tampa Bay Inc</p>
+      <p>📞 (813) 781-4644 | Tampa, FL & surrounding areas</p>
+      <div class="social-placeholders" style="margin:16px 0;">
+        <!-- Placeholder: real social media links -->
+        <span>🔗 Facebook (placeholder)</span>
+        <span>📷 Instagram (placeholder)</span>
+      </div>
+      <p style="font-size:0.8rem; margin-top:18px;">&copy; <span id="currentYear"></span> Naturescapes of Tampa Bay Inc. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Dynamic copyright year
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Lightbox functionality
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const closeBtn = document.querySelector('.close-lightbox');
+
+    galleryItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const src = item.getAttribute('data-src');
+        if (src) {
+          lightboxImg.src = src;
+          lightbox.style.display = 'flex';
+        }
+      });
+    });
+
+    closeBtn.addEventListener('click', () => {
+      lightbox.style.display = 'none';
+    });
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) lightbox.style.display = 'none';
+    });
+
+    // Form demo submission
+    const form = document.getElementById('quoteForm');
+    const confirmation = document.getElementById('formConfirmation');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      form.style.display = 'none';
+      confirmation.style.display = 'block';
+      // Placeholder: wire up real form backend here (Formspree, PHP, etc.)
+    });
+  </script>
+
+  <!--
+    ==========================================
+    PLACEHOLDER / FINALIZATION CHECKLIST:
+    - Hero background image: currently Unsplash stock landscaping photo; replace with real project photo if desired.
+    - Gallery images (6): all Unsplash stock photos; swap with actual Naturescapes before/after project photos.
+    - Google Map in Service Area: replace placeholder div with real embedded Google Map iframe.
+    - Google Reviews widget: insert live Google Place ID or embed code for dynamic reviews.
+    - Social media links: replace placeholder text with real Facebook, Instagram URLs.
+    - License numbers: add if available (currently marked as placeholder).
+    - Form backend: connect to email service or CRM before going live.
+    ==========================================
+  -->
+</body>
+</html>
